@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CanteenPro</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="cp-navbar">
+    <div class="cp-nav-container">
+
+        <a href="/student/dashboard" class="cp-logo">
+            <span>👨‍🍳</span>
+            CanteenPro
+        </a>
+
+        <div class="cp-nav-links">
+            <a href="/student/dashboard">🏠 Dashboard</a>
+            <a href="/student/menu">🍔 Food Menu</a>
+            <a href="/student/orders">📦 My Orders</a>
+            <a href="/student/profile">👤 Profile</a>
+            <a href="/logout" class="cp-logout">🚪 Logout (<%= user || 'User' %>)</a>
+        </div>
+
+    </div>
+</nav>

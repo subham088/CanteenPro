@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+<div class="flex-between mb-2">
+    <h1>Today's Menu</h1>
+    
+    <div style="display: flex; gap: 1rem;">
+        <!-- Category Filter -->
+        <form action="/student/menu" method="GET" style="display: flex; gap: 0.5rem; align-items: center;">
+            <select name="category" onchange="this.form.submit()" style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border);">
+                <option value="All" <%= locals.currentCategory === 'All' ? 'selected' : '' %>>All Categories</option>
+                <option value="Snacks" <%= locals.currentCategory === 'Snacks' ? 'selected' : '' %>>Snacks</option>
+                <option value="Main Course" <%= locals.currentCategory === 'Main Course' ? 'selected' : '' %>>Main Course</option>
+                <option value="Beverages" <%= locals.currentCategory === 'Beverages' ? 'selected' : '' %>>Beverages</option>
+            </select>
+        </form>
+
+        <!-- Search Bar -->
+        <form action="/student/menu" method="GET" style="display: flex; gap: 0.5rem;">
+            <input type="text" name="search" placeholder="Search food..." value="<%= locals.currentSearch || '' %>" style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border);">
+            <button type="submit" class="btn-secondary">Search</button>
+        </form>
+    </div>
+</div>
+
+<div class="grid">
+    <% if (foodItems && foodItems.length > 0) { %>
+        <% foodItems.forEach(food => { %>
+            <div class="food-card">
+                <div style="background-color: #eae8e7; height: 180px; display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem;">🍽️</span>
+                </div>
+                <div class="food-card-body">
+                    <div class="flex-between">
+                        <div class="food-title"><%= food.food_name %></div>
+                    </div>
+                    <div class="badge pending" style="align-self: flex-start; margin-bottom: 0.5rem;"><%= food.category %></div>
+                    <div class="food-desc"><%= food.description %></div>
+                    <div class="food-price">$<%= food.price %></div>
+                    
+                    <form action="/student/order" method="POST" style="display: flex; gap: 0.5rem; margin-top: auto;">
+                        <input type="hidden" name="foodId" value="<%= food.id %>">
+                        <input type="hidden" name="price" value="<%= food.price %>">
+                        <input type="number" name="quantity" value="1" min="1" max="10" style="width: 60px; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;">
+                        <button type="submit" class="btn-primary" style="flex: 1;">Order Now</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>No food items found matching your criteria.</p>
+    <% } %>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+
+<div class="student-premium-page">
+    <section class="student-hero">
+        <div class="student-avatar">🍽️</div>
+        <h1>Welcome, <%= user %>!</h1>
+        <p>Place your orders, track them and enjoy your meals.</p>
+        <span class="hero-line"></span>
+    </section>
+
+    <section class="premium-orders-card">
+        <div class="orders-title">
+            <span>📦</span>
+            <h2>Recent Orders</h2>
+        </div>
+
+        <% if (recentOrders && recentOrders.length > 0) { %>
+            <div class="table-wrap">
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% recentOrders.forEach(order => { %>
+                            <tr>
+                                <td class="order-id">#ORD<%= order.id %></td>
+                                <td><%= new Date(order.order_date).toLocaleDateString() %></td>
+                                <td>
+                                    <span class="badge <%= order.status.toLowerCase() %>">
+                                        <%= order.status %>
+                                    </span>
+                                </td>
+                                <td class="order-price">₹<%= order.total_amount %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="premium-btn-wrap">
+                <a href="/student/orders" class="premium-order-btn">📦 View All Orders</a>
+            </div>
+        <% } else { %>
+            <div class="empty-orders">
+                <div>🍕</div>
+                <p>You have no recent orders.</p>
+            </div>
+
+            <div class="premium-btn-wrap">
+                <a href="/student/menu" class="premium-order-btn">Browse Menu</a>
+            </div>
+        <% } %>
+    </section>
+</div>
+
+<%- include('../partials/footer') %>

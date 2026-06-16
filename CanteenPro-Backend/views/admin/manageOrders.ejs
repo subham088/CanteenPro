@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+<h1 class="mb-2">Manage Student Orders</h1>
+
+<div class="card">
+    <% if (orders && orders.length > 0) { %>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Student Name</th>
+                    <th>Date & Time</th>
+                    <th>Total Amount</th>
+                    <th>Current Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% orders.forEach(order => { %>
+                    <tr>
+                        <td><strong>#<%= order.id %></strong></td>
+                        <td><%= order.user_name %></td>
+                        <td><%= new Date(order.order_date).toLocaleString() %></td>
+                        <td>$<%= order.total_amount %></td>
+                        <td><span class="badge <%= order.status.toLowerCase() %>"><%= order.status %></span></td>
+                        <td>
+                            <form action="/admin/orders/update" method="POST" style="display: flex; gap: 0.5rem;">
+                                <input type="hidden" name="orderId" value="<%= order.id %>">
+                                <select name="status" style="border: 1px solid var(--border); padding: 0.25rem; border-radius: 4px;">
+                                    <option value="Pending" <%= order.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                                    <option value="Preparing" <%= order.status === 'Preparing' ? 'selected' : '' %>>Preparing</option>
+                                    <option value="Ready" <%= order.status === 'Ready' ? 'selected' : '' %>>Ready</option>
+                                    <option value="Delivered" <%= order.status === 'Delivered' ? 'selected' : '' %>>Delivered</option>
+                                </select>
+                                <button type="submit" class="btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <p>No orders currently available to manage.</p>
+    <% } %>
+</div>
+<%- include('../partials/footer') %>

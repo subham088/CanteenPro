@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<div class="flex-between mb-2">
+    <h1>Add Food Item</h1>
+    <a href="/admin/menu" class="btn-secondary">Back to Menu</a>
+</div>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <form action="/admin/menu/add" method="POST">
+        <div class="form-group">
+            <label for="food_name">Food Name</label>
+            <input type="text" id="food_name" name="food_name" required>
+        </div>
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="Snacks">Snacks</option>
+                <option value="Main Course">Main Course</option>
+                <option value="Beverages">Beverages</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary mt-1">Save Food Item</button>
+    </form>
+</div>
+<%- include('../partials/footer') %>

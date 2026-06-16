@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<h1 class="mb-2">Student Profile</h1>
+
+<div class="card" style="max-width: 600px;">
+    <div class="form-group d-flex">
+        <label style="width: 150px;">Student ID:</label>
+        <div>STU-<%= student.id %></div>
+    </div>
+    <div class="form-group d-flex">
+        <label style="width: 150px;">Full Name:</label>
+        <div><strong><%= student.name %></strong></div>
+    </div>
+    <div class="form-group d-flex">
+        <label style="width: 150px;">Email Address:</label>
+        <div><%= student.email %></div>
+    </div>
+    <div class="form-group d-flex">
+        <label style="width: 150px;">Account Type:</label>
+        <div><span class="badge pending" style="text-transform: capitalize;"><%= student.role %></span></div>
+    </div>
+    
+    <div class="mt-2 text-center">
+        <a href="/logout" class="btn-secondary">Logout</a>
+    </div>
+</div>
+<%- include('../partials/footer') %>

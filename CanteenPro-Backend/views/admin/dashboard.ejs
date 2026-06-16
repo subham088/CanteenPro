@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+<h1 class="mb-2">Admin Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Students</h3>
+        <div class="value"><%= stats.students %></div>
+    </div>
+    <div class="stat-card">
+        <h3>Total Menu Items</h3>
+        <div class="value"><%= stats.foodItems %></div>
+    </div>
+    <div class="stat-card">
+        <h3>Total Orders</h3>
+        <div class="value"><%= stats.orders %></div>
+    </div>
+    <div class="stat-card" style="border-color: var(--primary);">
+        <h3 style="color: var(--primary);">Total Revenue</h3>
+        <div class="value">$<%= parseFloat(stats.revenue).toFixed(2) %></div>
+    </div>
+</div>
+
+<div class="mt-2 text-center" style="margin-bottom: 2rem;">
+    <a href="/admin/menu/add" class="btn-primary" style="display:-webkit-inline-box; width:auto; margin-right: 1rem;">+ Add New Food Item</a>
+    <a href="/admin/menu" class="btn-secondary" style="display:-webkit-inline-box; width:auto; text-decoration: none;">Manage Menu</a>
+</div>
+
+<h2>Recent Orders Overview</h2>
+<div class="card mt-1">
+    <% if (recentOrders && recentOrders.length > 0) { %>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Student Name</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% recentOrders.forEach(order => { %>
+                    <tr>
+                        <td>#<%= order.id %></td>
+                        <td><%= order.user_name %></td>
+                        <td>$<%= order.total_amount %></td>
+                        <td><span class="badge <%= order.status.toLowerCase() %>"><%= order.status %></span></td>
+                        <td>
+                            <a href="/admin/orders" class="btn-secondary" style="padding: 0.5rem; font-size: 0.8rem;">Manage</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <p>No orders available.</p>
+    <% } %>
+</div>
+<%- include('../partials/footer') %>

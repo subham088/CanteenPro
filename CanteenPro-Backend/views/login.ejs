@@ -1,0 +1,90 @@
+<%- include('partials/header') %>
+
+<div class="auth-wrapper">
+    <div class="login-layout">
+
+            
+
+        <div class="card auth-card">
+
+            <img src="/images/logo.png" class="login-logo" alt="NIST Logo">
+
+            <h2>NiST UNIVERSITY</h2>
+
+            <p class="auth-subtitle">
+                Learn • Innovate • Transform
+            </p>
+
+            <div class="system-title">
+                <span>CanteenPro</span> Login
+            </div>
+
+            <div class="role-tabs">
+                <button type="button" class="active">
+                    👨‍🎓 Student
+                </button>
+
+                <button type="button">
+                    🛡️ Admin
+                </button>
+            </div>
+
+            <% if (locals.error) { %>
+                <div class="error-box">
+                    ⚠️ <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/login" method="POST">
+
+                <div class="login-input">
+                    <span>✉️</span>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <p class="email-note">
+                    Only <b>@nist.edu</b> email is allowed.
+                </p>
+
+                <div class="login-input">
+                    <span>🔒</span>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login Now →
+                </button>
+
+            </form>
+
+            <p class="login-bottom-note">
+                Student / Admin role will open automatically after login.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+<script>
+    const roleButtons = document.querySelectorAll(".role-tabs button");
+
+    roleButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            roleButtons.forEach((btn) => btn.classList.remove("active"));
+            button.classList.add("active");
+        });
+    });
+</script>
+<%- include('partials/footer') %>

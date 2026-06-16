@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<h1 class="mb-2">Sales Report</h1>
+
+<div class="card">
+    <h3 class="mb-1">Daily Revenue Summary</h3>
+    <p class="mb-2" style="color: var(--text-muted);">This report only includes 'Delivered' orders as confirmed revenue.</p>
+    
+    <% if (sales && sales.length > 0) { %>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Total Orders Completed</th>
+                    <th>Total Revenue</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% sales.forEach(data => { %>
+                    <tr>
+                        <td><strong><%= new Date(data.date).toLocaleDateString() %></strong></td>
+                        <td><%= data.total_orders %> orders</td>
+                        <td style="color: var(--primary); font-weight: bold;">$<%= parseFloat(data.total_revenue).toFixed(2) %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <p>No sales data available yet. Deliver orders to see revenue.</p>
+    <% } %>
+</div>
+<%- include('../partials/footer') %>

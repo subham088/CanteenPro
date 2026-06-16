@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<div class="flex-between mb-2">
+    <h1>Manage Food Menu</h1>
+    <a href="/admin/menu/add" class="btn-primary" style="width: auto;">+ Add New Item</a>
+</div>
+
+<div class="card">
+    <% if (foodItems && foodItems.length > 0) { %>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Food Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% foodItems.forEach(food => { %>
+                    <tr>
+                        <td><%= food.id %></td>
+                        <td><strong><%= food.food_name %></strong></td>
+                        <td><span class="badge pending"><%= food.category %></span></td>
+                        <td>$<%= food.price %></td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <a href="/admin/menu/edit/<%= food.id %>" class="btn-secondary" style="padding: 0.5rem 1rem;">Edit</a>
+                                <form action="/admin/menu/delete" method="POST" onsubmit="return confirm('Are you sure you want to delete this item?');">
+                                    <input type="hidden" name="id" value="<%= food.id %>">
+                                    <button type="submit" class="btn-secondary" style="padding: 0.5rem 1rem; color: var(--error);">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <p>Your menu is empty. Start by adding some food items.</p>
+    <% } %>
+</div>
+<%- include('../partials/footer') %>

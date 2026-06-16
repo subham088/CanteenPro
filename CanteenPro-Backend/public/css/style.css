@@ -1,0 +1,959 @@
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fbf9f8;
+    color: #1b1c1c;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+/* Colors */
+:root {
+    --primary: #cd4700;
+    --primary-hover: #a43700;
+    --background: #fbf9f8;
+    --surface: #ffffff;
+    --text-main: #1b1c1c;
+    --text-muted: #5a4138;
+    --border: #e4e2e1;
+    --error: #ba1a1a;
+    --success: #00875a;
+    --ready: #feb300;
+}
+
+/* Header Navbar */
+.navbar {
+    background-color: var(--surface);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary);
+}
+
+.btn-logout {
+    margin-left: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: #f0eded;
+    color: var(--text-main);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.btn-logout:hover {
+    background-color: #e4e2e1;
+}
+
+/* Layout */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    flex: 1;
+}
+
+/* Forms & Cards */
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 100%;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: #e4e2e1;
+    color: var(--text-main);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* Table */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.data-table th, .data-table td {
+    border: 1px solid var(--border);
+    padding: 1rem;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: #f5f3f3;
+    font-weight: 600;
+}
+
+/* Food Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Food Card */
+.food-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.food-card img {
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+    background-color: #eae8e7;
+}
+
+.food-card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.food-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.food-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    flex: 1;
+}
+
+.food-price {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+.error-msg {
+    background-color: #ffdad6;
+    color: var(--error);
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badge.pending { background-color: #f0eded; color: var(--text-muted); }
+.badge.preparing { background-color: var(--ready); color: #fff; }
+.badge.ready { background-color: #00875a; color: #fff; }
+.badge.delivered { background-color: var(--primary); color: #fff; }
+
+.auth-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Admin Dashboard Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--surface);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card .value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.d-flex {
+    display: flex;
+    gap: 1rem;
+}
+/* ===== Modern NIST Canteen Login Page ===== */
+
+.auth-wrapper {
+    min-height: 100vh;
+    width: 100%;
+    background: url("/images/canteen-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.login-layout {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.login-left {
+    color: #17213d;
+}
+
+.login-left .food-badge {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.login-left h1 {
+    font-size: 3rem;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.login-left h1 span {
+    color: #0a4edb;
+}
+
+.login-left p {
+    font-size: 1.05rem;
+    color: #4d5874;
+    line-height: 1.7;
+    max-width: 430px;
+}
+
+.login-features {
+    margin-top: 1.7rem;
+    display: grid;
+    gap: 0.8rem;
+}
+
+.login-features div {
+    width: fit-content;
+    background: rgba(255,255,255,0.75);
+    padding: 0.8rem 1rem;
+    border-radius: 16px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    margin-left: auto;
+    margin-right: 50px;
+
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 30px;
+    padding: 2.2rem;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+}
+.login-left {
+    display: none;
+}
+.login-logo {
+    width: 95px;
+    display: block;
+    margin: 0 auto 1rem;
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: #0a4edb;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #5c667f;
+    margin: 0.4rem 0 1.2rem;
+}
+
+.system-title {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 1.4rem;
+}
+
+.system-title span {
+    color: var(--primary);
+}
+
+.role-tabs {
+    display: flex;
+    background: #f3f6ff;
+    border-radius: 15px;
+    padding: 5px;
+    margin-bottom: 1.3rem;
+}
+
+.role-tabs button {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 12px;
+    background: transparent;
+    font-weight: 800;
+    color: #64708a;
+}
+
+.role-tabs button.active {
+    background: linear-gradient(135deg, #0a61ff, #003bb8);
+    color: white;
+    box-shadow: 0 8px 18px rgba(0,70,200,0.25);
+}
+
+.login-input {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid #dce3f2;
+    border-radius: 15px;
+    padding: 0 1rem;
+    margin-bottom: 1rem;
+    height: 58px;
+}
+
+.login-input span {
+    font-size: 1.2rem;
+}
+
+.login-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+}
+
+.email-note {
+    font-size: 0.82rem;
+    color: #5d6881;
+    margin: -0.4rem 0 1rem;
+}
+
+.error-msg,
+.error-box {
+    background: #fff0f0;
+    color: #ba1a1a;
+    border: 1px solid #ffb4ab;
+    padding: 0.9rem;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.login-btn,
+.auth-card .btn-primary {
+    width: 100%;
+    height: 58px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ff7a1a, #cd4700);
+    color: white;
+    font-size: 1rem;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.login-btn:hover,
+.auth-card .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 25px rgba(205,71,0,0.35);
+}
+
+.login-bottom-note {
+    text-align: center;
+    margin-top: 1rem;
+    color: #5b6680;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 850px) {
+    .login-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .login-left {
+        text-align: center;
+    }
+
+    .login-left .food-badge {
+        margin: 0 auto 1rem;
+    }
+
+    .login-left p {
+        margin: auto;
+    }
+
+    .login-features div {
+        width: 100%;
+    }
+
+    .login-left h1 {
+        font-size: 2.2rem;
+    }
+}
+.student-dashboard{
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.welcome-section{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.welcome-icon{
+    width:110px;
+    height:110px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:#fff6ea;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:50px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.welcome-section h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.welcome-section p{
+    color:#888;
+    font-size:1.2rem;
+}
+
+.divider{
+    width:80px;
+    height:5px;
+    background:#feb300;
+    border-radius:20px;
+    margin:20px auto;
+}
+
+.orders-card{
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.orders-header{
+    font-size:2rem;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+.dashboard-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.dashboard-table th{
+    background:#fff8ec;
+    color:#cd4700;
+    padding:18px;
+}
+
+.dashboard-table td{
+    padding:18px;
+    border-bottom:1px solid #eee;
+}
+
+.view-orders-btn{
+    text-align:center;
+    margin-top:30px;
+}
+
+.view-orders-btn a{
+    display:inline-block;
+    background:linear-gradient(135deg,#feb300,#cd4700);
+    color:white;
+    padding:15px 35px;
+    border-radius:15px;
+    font-weight:bold;
+    text-decoration:none;
+    box-shadow:0 10px 25px rgba(205,71,0,.25);
+}
+
+.view-orders-btn a:hover{
+    transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+    .dashboard-table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    .welcome-section h1{
+        font-size:2rem;
+    }
+}
+
+
+
+
+.student-premium-page {
+    min-height: calc(100vh - 60px);
+    padding: 60px 20px 70px;
+    background:
+        radial-gradient(circle at top left, rgba(254, 179, 0, 0.18), transparent 280px),
+        radial-gradient(circle at bottom right, rgba(205, 71, 0, 0.15), transparent 300px),
+        linear-gradient(135deg, #fffaf4, #fbf9f8);
+}
+
+.student-hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.student-avatar {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #feb300, #cd4700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    box-shadow: 0 20px 45px rgba(205, 71, 0, 0.25);
+}
+
+.student-hero h1 {
+    font-size: 42px;
+    font-weight: 900;
+    color: #262626;
+    margin-bottom: 10px;
+}
+
+.student-hero p {
+    color: #777;
+    font-size: 18px;
+}
+
+.hero-line {
+    width: 80px;
+    height: 5px;
+    background: linear-gradient(90deg, #feb300, #cd4700);
+    display: block;
+    border-radius: 20px;
+    margin: 22px auto 0;
+}
+
+.premium-orders-card {
+    max-width: 980px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #ffe0b6;
+    border-radius: 26px;
+    padding: 30px;
+    box-shadow: 0 25px 60px rgba(205, 71, 0, 0.13);
+}
+
+.orders-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.orders-title span {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff2d4, #ffe4bd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    box-shadow: 0 10px 25px rgba(254, 179, 0, 0.18);
+}
+
+.orders-title h2 {
+    font-size: 28px;
+    color: #2f2f2f;
+    font-weight: 900;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #f2d7b4;
+    border-radius: 20px;
+}
+
+.premium-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.premium-table th {
+    background: linear-gradient(135deg, #fff3dd, #ffe8bf);
+    color: #cd4700;
+    padding: 18px;
+    text-align: left;
+    font-weight: 900;
+    font-size: 15px;
+}
+
+.premium-table td {
+    padding: 18px;
+    border-top: 1px solid #f3e5d4;
+    color: #333;
+    font-weight: 600;
+}
+
+.premium-table tbody tr {
+    transition: 0.25s ease;
+}
+
+.premium-table tbody tr:hover {
+    background: #fff8ed;
+    transform: scale(1.01);
+}
+
+.order-id {
+    color: #cd4700;
+    font-weight: 900;
+}
+
+.order-price {
+    color: #1f1f1f;
+    font-weight: 900;
+}
+
+.badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    display: inline-block;
+}
+
+.badge.pending {
+    background: #fff3cd;
+    color: #b87900;
+}
+
+.badge.preparing {
+    background: #ffe3c2;
+    color: #cd4700;
+}
+
+.badge.ready {
+    background: #dff7e8;
+    color: #168044;
+}
+
+.badge.delivered {
+    background: #e5f1ff;
+    color: #1864ab;
+}
+
+.premium-btn-wrap {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.premium-order-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 38px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #feb300, #cd4700);
+    color: #ffffff;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 16px 35px rgba(205, 71, 0, 0.32);
+    transition: 0.3s ease;
+}
+
+.premium-order-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 42px rgba(205, 71, 0, 0.42);
+    color: #ffffff;
+}
+
+.empty-orders {
+    text-align: center;
+    padding: 35px 20px;
+    color: #777;
+    font-weight: 700;
+}
+
+.empty-orders div {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .student-premium-page {
+        padding: 40px 14px 55px;
+    }
+
+    .student-hero h1 {
+        font-size: 30px;
+    }
+
+    .student-hero p {
+        font-size: 15px;
+    }
+
+    .premium-orders-card {
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .orders-title h2 {
+        font-size: 24px;
+    }
+
+    .premium-table th,
+    .premium-table td {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .premium-order-btn {
+        width: 100%;
+        padding: 14px 20px;
+    }
+}
+
+
+
+
+.cp-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffe0b6;
+    box-shadow: 0 10px 30px rgba(205, 71, 0, 0.12);
+}
+
+.cp-nav-container {
+    max-width: 1150px;
+    margin: auto;
+    min-height: 74px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.cp-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cd4700;
+    font-size: 28px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.cp-logo span {
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #feb300, #cd4700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 12px 26px rgba(205, 71, 0, 0.25);
+}
+
+.cp-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cp-nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 800;
+    padding: 10px 15px;
+    border-radius: 14px;
+    transition: 0.25s;
+}
+
+.cp-nav-links a:hover {
+    background: #fff0dc;
+    color: #cd4700;
+    transform: translateY(-2px);
+}
+
+.cp-logout {
+    background: linear-gradient(135deg, #feb300, #cd4700);
+    color: white !important;
+    box-shadow: 0 12px 25px rgba(205, 71, 0, 0.28);
+}
+
+.cp-logout:hover {
+    color: white !important;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    .cp-nav-container {
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .cp-nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .cp-logo {
+        font-size: 24px;
+    }
+
+    .cp-nav-links a {
+        font-size: 14px;
+        padding: 9px 12px;
+    }
+}

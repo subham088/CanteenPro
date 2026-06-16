@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<h1 class="mb-2">Order History</h1>
+
+<% if (orders && orders.length > 0) { %>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Order Date</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% orders.forEach(order => { %>
+                <tr>
+                    <td>#<%= order.id %></td>
+                    <td><%= new Date(order.order_date).toLocaleString() %></td>
+                    <td>$<%= order.total_amount %></td>
+                    <td><span class="badge <%= order.status.toLowerCase() %>"><%= order.status %></span></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+<% } else { %>
+    <p>You haven't placed any orders yet.</p>
+<% } %>
+<%- include('../partials/footer') %>
